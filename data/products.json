@@ -1,0 +1,139 @@
+[
+{
+  "id": 101,
+  "name": "Retro Lace Bralette",
+  "price": 480,
+  "images": {
+  "Beige": [
+    "/static/images/retro_lace4.jpg",
+    "/static/images/retro_beige2.jpg"
+  ],
+  "Brown": [
+    "/static/images/retro_lace3.jpeg",
+    "/static/images/retro_lace2.jpg"
+  ],
+  "Black": [
+    "/static/images/retro_lace4.jpg",
+    "/static/images/retro_black2.jpg"
+  ]
+},
+  "category": "Unlined Bra",
+  "description": "Soft lace with 70s-inspired trim. Wire-free comfort.",
+  "colors": ["Beige", "Brown", "Black"],
+  "sizes": ["S", "M", "L", "XL"]
+},
+  {
+    "id": 102,
+    "name": "Retro Padded Bralette",
+    "price": 580,
+    "images": {
+  "Beige": [
+    "/static/images/retro_beige1.jpg",
+    "/static/images/retro_beige2.jpg"
+  ],
+  "Brown": [
+    "/static/images/retro_brown1.jpg",
+    "/static/images/retro_brown2.jpg"
+  ],
+  "Black": [
+    "/static/images/retro_black1.jpg",
+    "/static/images/retro_black2.jpg"
+  ]
+},
+    "category": "Sports Bra",
+    "description": "Soft lace with 70s-inspired trim. Wire-free comfort. Comfort padding",
+    "colors": ["Beige", "Brown", "Black"],
+  "sizes": ["S", "M", "L", "XL"]
+  },
+    {
+    "id": 103,
+    "name": "Retro Padded Bralette",
+    "price": 580,
+    "images": {
+  "Beige": [
+    "/static/images/retro_beige1.jpg",
+    "/static/images/retro_beige2.jpg"
+  ],
+  "Brown": [
+    "/static/images/retro_brown1.jpg",
+    "/static/images/retro_brown2.jpg"
+  ],
+  "Black": [
+    "/static/images/retro_black1.jpg",
+    "/static/images/retro_black2.jpg"
+  ]
+},
+    "category": "Push-Up Bra",
+    "description": "Soft lace with 70s-inspired trim. Wire-free comfort. Comfort padding",
+    "colors": ["Beige", "Brown", "Black"],
+  "sizes": ["S", "M", "L", "XL"]
+  },  {
+    "id": 104,
+    "name": "Retro Padded Bralette",
+    "price": 580,
+    "images": {
+  "Beige": [
+    "/static/images/retro_beige1.jpg",
+    "/static/images/retro_beige2.jpg"
+  ],
+  "Brown": [
+    "/static/images/retro_brown1.jpg",
+    "/static/images/retro_brown2.jpg"
+  ],
+  "Black": [
+    "/static/images/retro_black1.jpg",
+    "/static/images/retro_black2.jpg"
+  ]
+},
+    "category": "Lingerie Bra",
+    "description": "Soft lace with 70s-inspired trim. Wire-free comfort. Comfort padding",
+    "colors": ["Beige", "Brown", "Black"],
+  "sizes": ["S", "M", "L", "XL"]
+  },
+      {
+    "id": 105,
+    "name": "Retro Padded Bralette",
+    "price": 580,
+    "images": {
+  "Beige": [
+    "/static/images/retro_beige1.jpg",
+    "/static/images/retro_beige2.jpg"
+  ],
+  "Brown": [
+    "/static/images/retro_brown1.jpg",
+    "/static/images/retro_brown2.jpg"
+  ],
+  "Black": [
+    "/static/images/retro_black1.jpg",
+    "/static/images/retro_black2.jpg"
+  ]
+},
+    "category": "T-Shirt Bra",
+    "description": "Soft lace with 70s-inspired trim. Wire-free comfort. Comfort padding",
+    "colors": ["Beige", "Brown", "Black"],
+  "sizes": ["S", "M", "L", "XL"]
+  },
+      {
+    "id": 106,
+    "name": "Retro Padded Bralette",
+    "price": 580,
+    "images": {
+  "Beige": [
+    "/static/images/retro_beige1.jpg",
+    "/static/images/retro_beige2.jpg"
+  ],
+  "Brown": [
+    "/static/images/retro_brown1.jpg",
+    "/static/images/retro_brown2.jpg"
+  ],
+  "Black": [
+    "/static/images/retro_black1.jpg",
+    "/static/images/retro_black2.jpg"
+  ]
+},
+    "category": "Bralette",
+    "description": "Soft lace with 70s-inspired trim. Wire-free comfort. Comfort padding",
+    "colors": ["Beige", "Brown", "Black"],
+  "sizes": ["S", "M", "L", "XL"]
+  }
+]

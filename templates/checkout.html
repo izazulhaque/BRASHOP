@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<div class="window">
+  <div class="title-bar">
+    <span class="label-en">Order Confirmed</span>
+    <span class="label-bn" style="display:none;">অর্ডার নিশ্চিত হয়েছে</span>
+  </div>
+  <div class="window-body">
+    <p>
+      <span class="label-en">Thank you for your purchase!</span>
+      <span class="label-bn" style="display:none;">আপনার কেনাকাটার জন্য ধন্যবাদ!</span>
+    </p>
+    <p>
+      <span class="label-en">Your items will be packed and shipped soon.</span>
+      <span class="label-bn" style="display:none;">আপনার পণ্য শীঘ্রই পাঠানো হবে।</span>
+    </p>
+  </div>
+</div>
+{% endblock %}

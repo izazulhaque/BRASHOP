@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="window">
+  <div class="title-bar">{{ product.name }}</div>
+  <div class="window-body">
+    <img src="{{ product.image }}" alt="{{ product.name }}" width="200">
+    <p>{{ product.description }}</p>
+    <p><strong>{{ product.price }} ৳</strong></p>
+    <label>
+  <span class="label-en">Quantity:</span>
+  <span class="label-bn" style="display:none;">পরিমাণ:</span>
+  <input type="number" id="qty" value="1" min="1">
+</label>
+
+<button onclick="addToCart({{ product.id }}, document.getElementById('qty').value)">
+  <span class="label-en">Add to Cart</span>
+  <span class="label-bn" style="display:none;">কার্টে যোগ করুন</span>
+</button>
+  </div>
+</div>
+{% endblock %}

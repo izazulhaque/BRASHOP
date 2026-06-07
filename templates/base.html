@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}BraOS{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/lang.js') }}"></script>
+</head>
+<body style="background: url('/static/images/{{ bg_image }}') no-repeat center center fixed; background-size: cover; margin: 0; padding: 0; font-family: 'Courier New', Courier, monospace;">
+  <header style="background: #c0c0c0; border-bottom: 2px solid #ffffff; box-shadow: 0px 2px 5px rgba(0,0,0,0.2); padding: 6px 12px;">
+    <h1 style="margin: 0; font-size: 24px; letter-spacing: 1px; color: #000;">💾 BraOS</h1>
+    <nav style="margin-top: 6px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <a href="/" style="color: #000; text-decoration: none; padding: 2px 6px; border: 1px transparent solid;" onmouseover="this.style.border='1px solid #808080'" onmouseout="this.style.border='1px transparent solid'">Home</a> |
+      <a href="/shop" style="color: #000; text-decoration: none; padding: 2px 6px; border: 1px transparent solid;" onmouseover="this.style.border='1px solid #808080'" onmouseout="this.style.border='1px transparent solid'">Shop</a> |
+      <a href="/cart" style="color: #000; text-decoration: none; padding: 2px 6px; border: 1px transparent solid;" onmouseover="this.style.border='1px solid #808080'" onmouseout="this.style.border='1px transparent solid'">Cart</a>
+      <button onclick="toggleLang()" class="lang-toggle win95-button" style="margin-left: auto; cursor: pointer;">বাংলা / English</button>
+    </nav>
+  </header>
+  <main style="padding: 16px; box-sizing: border-box; max-width: 1200px; margin: 0 auto;">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

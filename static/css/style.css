@@ -1,0 +1,285 @@
+/* ==========================================================================
+   💾 BraOS SYSTEM RESPONSIVE & LAYOUT ENGINE (APPENDED)
+   ========================================================================== */
+
+:root {
+  --win-gray: #c0c0c0;
+  --win-white: #ffffff;
+  --win-dark-gray: #808080;
+  --win-black: #0a0a0a;
+  --win-blue: #000080;
+}
+
+/* --- Base Body & Background Tweaks --- */
+body {
+  margin: 0;
+  font-family: "MS Sans Serif", Geneva, Tahoma, monospace, sans-serif;
+  color: var(--win-black);
+}
+
+/* --- Fluid Structural Navigation Layout --- */
+header {
+  background: var(--win-gray);
+  border-bottom: 2px solid var(--win-dark-gray);
+  padding: 6px 12px;
+}
+
+header h1 {
+  margin: 0 0 6px 0;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav a {
+  color: var(--win-black);
+  text-decoration: none;
+  padding: 2px 6px;
+}
+
+nav a:hover {
+  background: var(--win-blue);
+  color: var(--win-white);
+}
+
+.lang-toggle {
+  margin-left: auto;
+}
+
+/* --- Content Container --- */
+main {
+  padding: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* --- Win95 Interface Framework --- */
+.window {
+  background: var(--win-gray);
+  border-top: 2px solid var(--win-white);
+  border-left: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-dark-gray);
+  border-bottom: 2px solid var(--win-dark-gray);
+  box-shadow: 1px 1px 0px var(--win-black);
+  margin-bottom: 16px;
+}
+
+.title-bar {
+  background: linear-gradient(90deg, var(--win-blue), #1084d0);
+  color: var(--win-white);
+  padding: 4px 6px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.window-body {
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+/* --- Buttons & Text Inputs --- */
+.win95-button, button {
+  background: var(--win-gray);
+  border-top: 2px solid var(--win-white);
+  border-left: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-dark-gray);
+  border-bottom: 2px solid var(--win-dark-gray);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 4px 12px;
+  cursor: pointer;
+  color: var(--win-black);
+}
+
+.win95-button:active, button:active {
+  border-top: 2px solid var(--win-dark-gray);
+  border-left: 2px solid var(--win-dark-gray);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+}
+
+.win95-input, select, input[type="number"] {
+  box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+  background-color: #fff;
+  padding: 4px;
+  border: none;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.btn-full {
+  width: 100%;
+  text-align: center;
+}
+
+/* --- Responsive Layout Rules for Boot Screen (Home) --- */
+.desktop-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .desktop-layout {
+    flex-direction: row;
+  }
+  .boot-window {
+    flex: 1;
+  }
+  .info-window {
+    flex: 1.5;
+  }
+}
+
+.boot-screen {
+  background: #000;
+  color: #fff;
+  font-family: monospace;
+  padding: 20px;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a;
+  margin-bottom: 12px;
+}
+
+.welcome-banner {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 12px auto;
+}
+
+/* --- Product Grid Modules --- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.product-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card .window-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.image-wrapper {
+  background: white;
+  padding: 8px;
+  box-shadow: inset 1px 1px 2px var(--win-dark-gray);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 160px;
+  margin-bottom: 8px;
+}
+
+.image-wrapper img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* --- Mobile-First Side Panel Drawer Overrides --- */
+#product-panel {
+  box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+  #product-panel {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    z-index: 1000 !important;
+    overflow-y: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  #product-panel {
+    width: 320px !important;
+  }
+}
+
+/* --- Responsive Table Overflows (Cart View) --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  background: white;
+  box-shadow: inset 1px 1px 2px var(--win-dark-gray);
+  margin-bottom: 16px;
+}
+
+th {
+  background: var(--win-gray);
+  padding: 6px;
+  border: 1px solid var(--win-dark-gray);
+}
+
+td {
+  padding: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+@media (max-width: 600px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+  
+  thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+  
+  tr {
+    border: 1px solid var(--win-dark-gray);
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  
+  td {
+    border: none;
+    border-bottom: 1px solid #eee;
+    position: relative;
+    padding-left: 45% !important;
+    text-align: right;
+  }
+  
+  td:before {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 40%;
+    padding-right: 10px;
+    white-space: nowrap;
+    text-align: left;
+    font-weight: bold;
+  }
+  
+  /* Map data labels dynamically onto layout */
+  td:nth-of-type(1):before { content: "Product"; }
+  td:nth-of-type(2):before { content: "Qty"; }
+  td:nth-of-type(3):before { content: "Color"; }
+  td:nth-of-type(4):before { content: "Size"; }
+  td:nth-of-type(5):before { content: "Price"; }
+  td:nth-of-type(6):before { content: "Action"; }
+}

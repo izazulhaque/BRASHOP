@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Shop{% endblock %}
+{% block content %}
+<div class="window" style="background: #c0c0c0; border: 2px solid; border-color: #fff #808080 #808080 #fff; padding: 2px; box-sizing: border-box;">
+  <div class="title-bar" style="background: #000080; color: white; padding: 3px 6px; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
+    <span class="label-en">Shop Directory Terminal</span>
+    <span class="label-bn" style="display:none;">দোকান ডিরেক্টরি টার্মিনাল</span>
+  </div>
+  
+  <div class="window-body" style="padding: 12px; box-sizing: border-box;">
+    <div style="margin-bottom: 16px; background: #dfdfdf; padding: 6px; border: 1px solid #808080; box-shadow: inset 1px 1px 0px #fff;">
+      <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+        {% for cat in categories %}
+          <button onclick="window.location.href='?category={{ cat }}'" class="win95-button" style="padding: 4px 10px; cursor: pointer; font-weight: {% if selected == cat %}bold{% else %}normal{% endif %};">
+            {{ cat }}
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px; position: relative;">
+      
+      {% if selected %}
+      <div style="flex: 1; min-width: 0;">
+        <h4 style="margin: 0 0 12px 0;">Showing Matrix Sub-set: <span style="color: #000080;">{{ selected }}</span></h4>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px;">
+          {% for product in products %}
+            <div class="window" style="background: #c0c0c0; border: 2px solid; border-color: #fff #808080 #808080 #fff; padding: 2px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;" onclick="showDetails({{ product.id }})">
+              <div class="title-bar" style="background: #808080; color: white; padding: 2px 4px; font-size: 12px; font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <span>{{ product.name }}</span>
+              </div>
+              <div class="window-body" style="padding: 6px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
+                <div style="background: #fff; border: 1px solid #808080; padding: 4px; margin-bottom: 6px; height: 140px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                  <img src="{{ product.images[product.colors[0]][0] if product.images and product.colors else '/static/images/default.png' }}"
+                       alt="{{ product.name }}"
+                       style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                </div>
+                <div>
+                  <p style="margin: 0 0 6px 0; font-weight: bold; text-align: center;">{{ product.price }} ৳</p>
+                  <button onclick="event.stopPropagation(); showDetails({{ product.id }})" class="win95-button" style="width: 100%; padding: 4px 0; font-weight: bold; cursor: pointer;">
+                    <span class="label-en">View Details</span>
+                    <span class="label-bn" style="display:none;">বিস্তারিত দেখুন</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% else %}
+        <p style="margin: 20px 0; text-align: center; font-style: italic; color: #555;">💾 Select a system catalog directory from above to mount items list...</p>
+      {% endif %}
+
+      <div id="product-panel" class="window" style="
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        max-width: 360px;
+        z-index: 2000;
+        background: #c0c0c0;
+        border: 2px solid;
+        border-color: #fff #808080 #808080 #fff;
+        padding: 2px;
+        box-shadow: 5px 5px 25px rgba(0,0,0,0.5);
+      ">
+        <div class="title-bar" style="background: #000080; color: white; padding: 4px 6px; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <span class="label-en">System Properties Registry</span>
+            <span class="label-bn" style="display:none;">সিস্টেম প্রোপার্টিজ রেজিস্ট্রি</span>
+          </div>
+          <button onclick="closePanel()" style="font-weight: bold; cursor: pointer; padding: 0px 5px; background: #c0c0c0; border: 1px solid #fff; box-shadow: 1px 1px #000;">X</button>
+        </div>
+        <div class="window-body" id="panel-body" style="padding: 12px; max-height: 80vh; overflow-y: auto;"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="modal-overlay" style="display:none; position: fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.4); z-index:1500;" onclick="closePanel()"></div>
+{% endblock %}
